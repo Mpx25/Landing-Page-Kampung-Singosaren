@@ -4,37 +4,49 @@ import Profil from "./pages/Profil";
 import Potensi from "./pages/Potensi";
 import Kontak from "./pages/Kontak";
 
+// ==========================================
+// FUNGSI PATH GAMBAR UNTUK GITHUB PAGES
+// ==========================================
+
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 function App() {
   const linkClass = ({ isActive }) =>
-  `rounded-lg px-3 py-2.5 text-base font-medium transition-colors sm:text-lg ${
-    isActive
-      ? "bg-[#E8DDC8] text-[#654B35]"
-      : "text-[#40372E] hover:bg-[#E8DDC8]"
-  }`;
+    `rounded-lg px-3 py-2.5 text-base font-medium transition-colors sm:text-lg ${
+      isActive
+        ? "bg-[#E8DDC8] text-[#654B35]"
+        : "text-[#40372E] hover:bg-[#E8DDC8]"
+    }`;
 
   return (
     <BrowserRouter>
       <div className="min-h-screen w-full overflow-x-hidden bg-[#F7F1E5] text-[#30271F]">
-        {/* Navbar */}
+
+        {/* NAVBAR */}
+
         <header className="w-full border-b border-[#E7DDCB]">
           <nav className="grid w-full grid-cols-2 items-center gap-y-4 px-5 py-5 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:px-10 lg:px-16 xl:px-20">
-            {/* Logo sebelah kiri */}
+
+            {/* LOGO SEBELAH KIRI */}
+
             <NavLink
-                to="/"
-                className="flex min-w-0 items-center gap-2 sm:gap-3"
-              >
-                <img
-                  src="/logo-singosaren.png"
-                  alt="Logo Desa Singosaren"
-                  className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
-                />
+              to="/"
+              className="flex min-w-0 items-center gap-2 sm:gap-3"
+            >
+              <img
+                src={asset("logo-singosaren.png")}
+                alt="Logo Kampung Singosaren"
+                className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14"
+              />
 
-                <span className="text-base font-bold tracking-tight text-[#30271F] sm:text-2xl lg:text-3xl">
-                  Kampung Singosaren
-                </span>
-              </NavLink>
+              <span className="text-base font-bold tracking-tight text-[#30271F] sm:text-2xl lg:text-3xl">
+                Kampung Singosaren
+              </span>
+            </NavLink>
 
-            {/* Menu navigasi di tengah */}
+            {/* MENU NAVIGASI DI TENGAH */}
+
             <div className="col-span-2 flex flex-wrap items-center justify-center gap-4 sm:gap-5 md:col-span-1 md:gap-2 lg:gap-6">
               <NavLink to="/" end className={linkClass}>
                 Beranda
@@ -49,7 +61,8 @@ function App() {
               </NavLink>
             </div>
 
-            {/* Tombol kontak di sebelah kanan */}
+            {/* TOMBOL KONTAK DI SEBELAH KANAN */}
+
             <div className="flex justify-end md:col-start-3 md:row-start-1">
               <NavLink
                 to="/kontak"
@@ -74,10 +87,12 @@ function App() {
                 <span>Kontak</span>
               </NavLink>
             </div>
+
           </nav>
         </header>
 
-        {/* Konten halaman */}
+        {/* KONTEN HALAMAN */}
+
         <main className="w-full">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -86,6 +101,7 @@ function App() {
             <Route path="/kontak" element={<Kontak />} />
           </Routes>
         </main>
+
       </div>
     </BrowserRouter>
   );

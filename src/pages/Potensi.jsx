@@ -1,3 +1,6 @@
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 const kategoriPotensi = [
   {
     nomor: "01",
@@ -155,9 +158,12 @@ function KartuKategori({ item }) {
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5D8C5] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div className="relative h-64 overflow-hidden bg-[#E5D8C5]">
         <img
-          src={item.gambar}
+          src={asset(item.gambar)}
           alt={`Dokumentasi ${item.judul} Kampung Singosaren`}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
           className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
         />
 
@@ -206,9 +212,12 @@ function KartuKegiatan({ item, warnaKartu = "bg-[#F7F1E5]" }) {
     >
       <div className="relative h-56 overflow-hidden bg-[#E5D8C5]">
         <img
-          src={item.gambar}
+          src={asset(item.gambar)}
           alt={`Dokumentasi ${item.judul} Kampung Singosaren`}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
           className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
         />
 
@@ -272,8 +281,11 @@ export default function Potensi() {
 
             <div className="relative h-[350px] overflow-hidden rounded-t-[180px] rounded-b-3xl shadow-xl sm:h-[460px]">
               <img
-                src="/desa-singosaren.jpeg"
+                src={asset("desa-singosaren.jpeg")}
                 alt="Suasana Kampung Singosaren"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
                 className="h-full w-full object-cover"
               />
             </div>

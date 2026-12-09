@@ -2,6 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 // ==========================================
+// FUNGSI PATH GAMBAR UNTUK GITHUB PAGES
+// ==========================================
+
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
+// ==========================================
 // DATA INFORMASI WILAYAH
 // ==========================================
 
@@ -97,7 +104,7 @@ const dataRT = [
 function OrnamenWayang({ posisi }) {
   return (
     <img
-      src="/gunungan-wayang-transparan.png"
+      src={asset("gunungan-wayang-transparan.png")}
       alt=""
       aria-hidden="true"
       className={`pointer-events-none absolute top-1/2 hidden w-72 -translate-y-1/2 object-contain opacity-35 xl:block 2xl:w-96 ${
@@ -296,7 +303,7 @@ export default function Profil() {
 
       <section className="relative isolate flex min-h-[560px] w-full items-center overflow-hidden bg-[#30271F] sm:min-h-[620px] lg:min-h-[680px]">
         <img
-          src="/profil-singosaren.jpeg"
+          src={asset("profil-singosaren.jpeg")}
           alt="Suasana lingkungan Kampung Singosaren"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
@@ -561,7 +568,7 @@ export default function Profil() {
             </div>
 
             <img
-              src="/peta-wilayah-singosaren.jpeg"
+              src={asset("peta-wilayah-singosaren.jpeg")}
               alt="Peta pembagian wilayah RT 52 sampai RT 56 Kampung Singosaren"
               className="h-auto w-full rounded-2xl object-contain"
             />
@@ -777,7 +784,7 @@ export default function Profil() {
             <div className="lg:col-span-2">
               <div className="flex items-center gap-4">
                 <img
-                  src="/logo-singosaren.png"
+                  src={asset("logo-singosaren.png")}
                   alt="Logo Kampung Singosaren"
                   className="h-16 w-16 object-contain"
                 />

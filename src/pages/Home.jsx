@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
 
+// BASE URL UNTUK LOCALHOST DAN GITHUB PAGES
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 const wilayah = [
   {
     label: "RW 12",
@@ -45,7 +49,6 @@ const wilayah = [
   },
 ];
 
-// LOGO BISA DITAMBAHKAN NANTI MELALUI BAGIAN logo
 const kegiatanWarga = [
   {
     nomor: "01",
@@ -59,7 +62,7 @@ const kegiatanWarga = [
     nomor: "02",
     nama: "Posyandu Lada 12",
     inisial: "PL",
-    logo: "logo-posyandu-lada12.png",
+    logo: "/logo-posyandu-lada12.png",
     deskripsi:
       "Kegiatan pelayanan kesehatan masyarakat yang mendukung pemantauan kesehatan ibu, anak, dan keluarga.",
   },
@@ -67,7 +70,7 @@ const kegiatanWarga = [
     nomor: "03",
     nama: "Bank Sampah Mugi Resik",
     inisial: "BS",
-    logo: "logo-bank-sampah.png",
+    logo: "/logo-bank-sampah.png",
     deskripsi:
       "Kegiatan pengelolaan sampah yang mendorong kepedulian warga terhadap kebersihan dan kelestarian lingkungan.",
   },
@@ -75,7 +78,7 @@ const kegiatanWarga = [
     nomor: "04",
     nama: "Gapoktani Ngudi Mulyo",
     inisial: "GN",
-    logo: "logo-gapoktani.png",
+    logo: "/logo-gapoktani.png",
     deskripsi:
       "Kelompok gabungan petani yang menjadi bagian dari kegiatan dan pengembangan sektor pertanian masyarakat.",
   },
@@ -83,7 +86,7 @@ const kegiatanWarga = [
     nomor: "05",
     nama: "AMUSI",
     inisial: "AM",
-    logo: "logo-amusi.png",
+    logo: "/logo-amusi.png",
     deskripsi:
       "Angkatan Muda Singosaren sebagai wadah generasi muda dalam berpartisipasi pada kegiatan dan kehidupan masyarakat.",
   },
@@ -91,7 +94,7 @@ const kegiatanWarga = [
     nomor: "06",
     nama: "PAUD SPS Gembira",
     inisial: "PG",
-    logo: "logo-paud-gembira.png",
+    logo: "/logo-paud-gembira.png",
     deskripsi:
       "Layanan pendidikan anak usia dini sebagai bagian dari dukungan terhadap tumbuh kembang dan pembelajaran anak.",
   },
@@ -99,7 +102,7 @@ const kegiatanWarga = [
     nomor: "07",
     nama: "Koperasi Singosaren Maju Bersama",
     inisial: "KSMB",
-    logo: "logo-koperasi.png",
+    logo: "/logo-koperasi.png",
     deskripsi:
       "Wadah kegiatan ekonomi bersama yang mendukung pengembangan usaha dan kesejahteraan masyarakat.",
   },
@@ -107,7 +110,7 @@ const kegiatanWarga = [
     nomor: "08",
     nama: "Pojok Baca Ndalem Singosaren",
     inisial: "PB",
-    logo: "logo-pojok-baca.png",
+    logo: "/logo-pojok-baca.png",
     deskripsi:
       "Ruang membaca dan belajar untuk mendukung minat baca serta menambah wawasan masyarakat.",
   },
@@ -121,7 +124,7 @@ function KartuWilayah({ item }) {
     >
       <div className="relative h-44 overflow-hidden bg-[#E8DDC8] sm:h-48">
         <img
-          src={item.foto}
+          src={asset(item.foto)}
           alt={`Foto ${item.title}`}
           loading="lazy"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -156,11 +159,10 @@ function KartuKegiatan({ item }) {
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/15 hover:shadow-xl sm:p-7">
       <div className="flex items-start justify-between">
-        {/* AREA LOGO KEGIATAN */}
         <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-white p-2">
           {item.logo ? (
             <img
-              src={item.logo}
+              src={asset(item.logo)}
               alt={`Logo ${item.nama}`}
               className="h-full w-full object-contain"
               onError={(e) => {
@@ -196,7 +198,7 @@ export default function Home() {
       {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[calc(100svh-94px)] w-full items-center overflow-hidden bg-[#30271F]">
         <img
-          src="/desa-singosaren.jpeg"
+          src={asset("/desa-singosaren.jpeg")}
           alt="Gerbang dan suasana lingkungan Kampung Singosaren"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
@@ -324,7 +326,7 @@ export default function Home() {
       {/* KEGIATAN WARGA */}
       <section className="relative isolate w-full overflow-hidden bg-[#30271F] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
         <img
-          src="/kegiatan-warga.png"
+          src={asset("/kegiatan-warga.png")}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
@@ -369,7 +371,7 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src="/logo-singosaren.png"
+                src={asset("/logo-singosaren.png")}
                 alt="Logo Kampung Singosaren"
                 className="h-14 w-14 rounded-full bg-white object-contain p-1"
               />
